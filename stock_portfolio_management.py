@@ -13,11 +13,26 @@ selection_sell = input("Select Stock: " \
     "                              A: DSY Discovery Ltd" \
     "                              B: NSP Naspers" \
     "                              C: FSR FirstRand")
+
+selection_add = input("Select the stock you would like to add to your portfolio: " \
+    "                                           A: DSY Discovery Ltd" \
+    "                                           B: NSP Naspers" \
+    "                                           C: FSR FirstRand")
+
+selection_remove = input("Select the stock you would like to remove from your portfolio: " \
+    "                                           A: DSY Discovery Ltd" \
+    "                                           B: NSP Naspers" \
+    "                                           C: FSR FirstRand")
+
 options = input("What would you like to do?: "\
     "                A: Buy Stock" \
     "                B: Sell Stock" \
     "                C: Display Portfolio" \
-    "                D: Calculate Portfolio Value" )                          
+    "                D: Add Stock" \
+    "                E: Remove Stock"\              
+    "                F: Calculate Portfolio Value" \
+    "                G: Deposit cash")    
+
 
 stock_list = []
 JSEstocks = ["Discovery Ltd (DSY)", "Naspers (NPN)", "FirstRand (FSR)"]
@@ -46,13 +61,13 @@ class Portfolio:
         self.Stock = Stock
     
     def add_stock():
-        if selection_buy == 'A':
+        if selection_add == 'A':
             stock_list.append(JSEstocks[0])
-        if selection_buy == 'B': 
+        if selection_add == 'B': 
             stock_list.append(JSEstocks[1])
-        if selection_buy == 'C': 
+        if selection_add == 'C': 
             stock_list.append(JSEstocks[2])
-        elif selection_buy == int:
+        elif selection_add == int:
             print('Invalid attempt. Choose only A, B or C')
         else:
             print('Invalid attempt. Choose only A, B or C')
@@ -60,20 +75,20 @@ class Portfolio:
 
 
     def remove_stock():
-        if selection_sell == 'A':
+        if selection_remove == 'A':
             stock_list.remove(JSEstocks[0])
-        if selection_sell == 'B': 
+        if selection_remove == 'B': 
             stock_list.remove(JSEstocks[1])
-        if selection_sell == 'C': 
+        if selection_remove == 'C': 
             stock_list.remove(JSEstocks[2])
-        elif selection_buy == int:
+        elif selection_remove == int:
             print('Invalid attempt. Choose only A, B or C')
         else:
             print('Invalid attempt. Choose only A, B or C')
         return
 
     def display_portfolio():
-        print(JSEstocks)
+        print(JSEstocks) #will add other information like prices, etc, later
 
     def calculate_portfolio_value():
         pass
@@ -82,23 +97,50 @@ class Portfolio:
         pass
 
 class Investor(Portfolio):
-    investor1 = "Talente"
-    account_number1 = 1234567890
-    cash_balance1 = 10000
+    
+    def __init__(self, investor, account_number, cash_balance):
+        self.investor = investor
+        self. account_number = account_number
+        self.cash_balance = cash_balance
 
-    investor2 = "Qiniso"
-    account_number2 = 1234567899
-    cash_balance2 = 10000
-    # define portfolio object
+    def deposit(self, deposit_amount):
+        if options == 'G':
+            deposit_amount = int("Enter deposit amount")
+            print("Enter deposit amount: ")
+            print("Your new cash balance is: ", self.cash_balance + deposit_amount)
+        return("Thank you.")
 
-    def deposit():
-        pass
+    def buy_stock(self):
+        if selection_buy == 'A':
+            stock_list = stock_list.append(JSEstocks[0])
+            self.cash_balance = self.cash_balance - DiscoveryLtd_price
+            return("Your new cash balance is:", self.cash_balance)
+            
+        if selection_buy == 'B':
+            stock_list = stock_list.append(JSEstocks[1])
+            self.cash_balance = self.cash_balance - Naspers_price
+            return("Your new cash balance is:", self.cash_balance)
+        
+        if selection_buy == 'C':
+            stock_list = stock_list.append(JSEstocks[2])
+            self.cash_balance = self.cash_balance - FirstRand
+            return("Your new cash balance is:", self.cash_balance)
 
-    def buy_stock():
-        pass
-
-    def sell_stock():
-        pass
+    def sell_stock(self):
+        if selection_sell == 'A':
+            stock_list = stock_list.remove(JSEstocks[0])
+            self.cash_balance = self.cash_balance + DiscoveryLtd_price
+            return("Your new cash balance is:", self.cash_balance)
+        
+        if selection_buy == 'B':
+            stock_list = stock_list.remove
+            self.cash_balance = self.cash_balance + Naspers_price
+            return("Your new cash balance is:", self.cash_balance)
+        
+        if selection_buy == 'C':
+            stock_list = stock_list.append(JSEstocks[2])
+            self.cash_balance = self.cash_balance + FirstRand
+            return("Your new cash balance is:", self.cash_balance)
 
     def display_account():
         pass
